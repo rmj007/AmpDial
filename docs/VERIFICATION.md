@@ -45,7 +45,8 @@ Details in [protocol.md](protocol.md).
 1. First launch: Local Network prompt appears; after Allow, the amp is found and the panel shows
    its name ("Hegel H190", not "H190_A1B2C3").
 2. Deny Local Network → panel offers Demo mode; Demo mode works.
-3. Power button: on ↔ standby; panel switches between controls and "in standby".
+3. Power button: on ↔ standby; panel switches between controls and "in Eco standby".
+   Eco button: same, and reads "Wake from Eco" in standby.
 4. Volume: drag slider; ± buttons; click far right on the track → rises in small steps, stops at
    the limit; turn the amp's knob → slider follows.
 5. Mute button toggles: orange "Unmute" while muted, and the "Muted" label appears. Muting from the

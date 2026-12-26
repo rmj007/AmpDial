@@ -18,8 +18,9 @@ struct MenuView: View {
                 Divider()
                 InputGrid()
             } else if amp.isConnected {
-                Text("The amplifier is in standby.")
+                Text("The amplifier is in Eco standby.")
                     .foregroundStyle(.secondary)
+                ecoButton
             } else if settings.host.isEmpty && !settings.demoMode {
                 Text(amp.discovered.isEmpty
                      ? "Looking for a Hegel amplifier on your network…"
@@ -122,11 +123,15 @@ struct MenuView: View {
                  : "Limit \(settings.volumeLimit) · change in Settings")
                 .font(.caption2)
                 .foregroundStyle(amp.volumeAboveLimit ? .orange : .secondary)
-            muteButton
+            HStack(spacing: 8) {
+                muteButton
+                ecoButton
+            }
+            .padding(.top, 4)
         }
     }
 
-    /// Full-width so it is easy to hit in a hurry; filled orange while muted.
+    /// A large tile so it is easy to hit in a hurry; filled orange while muted.
     private var muteButton: some View {
         let isMuted = amp.muted == true
         return Button { amp.toggleMute() } label: {
@@ -136,6 +141,20 @@ struct MenuView: View {
         }
         .buttonStyle(InputTileStyle(isSelected: isMuted, selectedColor: .orange))
         .help(isMuted ? "Unmute the amplifier" : "Mute the amplifier")
-        .padding(.top, 4)
+    }
+
+    /// Same job as the ECO button on Hegel's remote: standby, and back on again. Standby keeps the
+    /// amp's network connection alive, so the app can wake it. IP Control has a single standby
+    /// command, so this and the power button in the header do the same thing.
+    private var ecoButton: some View {
+        let inStandby = !amp.isOn
+        return Button { amp.setPower(inStandby) } label: {
+            Label(inStandby ? "Wake from Eco" : "Eco", systemImage: "leaf.fill")
+                .font(.callout.weight(.medium))
+                .frame(maxWidth: .infinity, minHeight: 32)
+        }
+        .buttonStyle(InputTileStyle(isSelected: inStandby, selectedColor: .green))
+        .help(inStandby ? "Turn the amplifier on" : "Put the amplifier in Eco standby")
+        .accessibilityLabel(inStandby ? "Wake amplifier from Eco standby" : "Put amplifier in Eco standby")
     }
 }

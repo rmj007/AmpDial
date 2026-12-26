@@ -7,7 +7,7 @@ your local network. No cloud, no account.
 > Hegel Music Systems AS. "Hegel" is their trademark, used here only to say which amplifiers the
 > app works with.
 
-<img src="docs/panel.png" width="300" alt="The AmpDial panel in Demo mode: power, volume, mute and input tiles">
+<img src="docs/panel.png" width="300" alt="The AmpDial panel in Demo mode: power, volume, mute, Eco and input tiles">
 
 ## Compatibility
 
@@ -24,7 +24,9 @@ If you try an untested model, start at a low volume, and please report how it we
 
 - **Power**: on and standby. The amp listens in standby, so it can be woken from the Mac.
   It cannot be woken if it is switched off at the mains.
-- **Mute**: a full-width button that turns orange while muted.
+- **Eco**: the same as the ECO button on Hegel's remote. It puts the amp in standby and becomes
+  **Wake from Eco**. (The power button in the corner does the same.)
+- **Mute**: a large button that turns orange while muted.
 - **Volume**: slider and ± buttons, with two safety rules:
   - a **volume limit** (default 60) the app never goes above;
   - **ramped increases**: a big jump up is sent as small steps, while turning down is immediate.

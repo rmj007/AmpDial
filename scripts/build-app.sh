@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 APP_NAME="AmpDial"          # SwiftPM product / executable inside the bundle
 DISPLAY_NAME="AmpDial"      # what the user sees: Finder, menu bar, permission prompts
 BUNDLE_ID="io.github.rmj007.AmpDial"   # change this if you publish your own version
-VERSION="0.9.1"
+VERSION="0.9.2"
 OUT="build/${DISPLAY_NAME}.app"
 
 echo "Building release binary…"

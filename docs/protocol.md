@@ -119,7 +119,7 @@ How the app covers each command:
 
 | Command | In the app |
 |---|---|
-| `p` 1, 0, ? | Power button |
+| `p` 1, 0, ? | Power button and Eco button (the same command; there is no separate Eco one) |
 | `v` 0-100, ? | Slider and ± buttons |
 | `m` 1, 0, ? | Mute button |
 | `i` 1..N, ? | Input tiles |
